@@ -29,7 +29,7 @@ const server = http.createServer(async (req, res) => {
     // Serve only public portfolio files, never local scripts or hidden folders.
     if (relative.includes("\\") || relative.includes("\0") ||
         relative.split("/").some(part => part.startsWith(".")) ||
-        !(relative === "index.html" || /^(css|js|sections|data|assets)\//.test(relative))) {
+        !(relative === "index.html" || /^(css|js|sections|data|assets|previews)\//.test(relative))) {
       res.writeHead(404);
       return res.end("Not found");
     }

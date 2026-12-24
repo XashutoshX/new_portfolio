@@ -23,25 +23,57 @@ function escapeContent(value) {
   return escapeHTML(value);
 }
 
+// A redline drawing: the system as found, then what changed to get it deployed.
+function redlineHTML(r) {
+  const node = (n, extra = "") => `<div class="rl-node ${extra}"><strong>${n.title}</strong><span>${n.detail}</span></div>`;
+  const link = `<div class="rl-row"><div class="rl-link"></div></div>`;
+  const changes = r.changes.map((c, i) => {
+    const delay = `style="--d:${(0.45 + i * 0.6).toFixed(2)}s"`;
+    // The first change replaces what was there; the rest are additions.
+    const drawn = `<div class="rl-node rl-new rl-mark" ${delay}>${i ? "" : `<del>${r.found.title}</del>`}<strong>${c.title}</strong><span>${c.detail}</span></div>`;
+    const was = i ? "" : `<div class="rl-node rl-old" ${delay}><strong>${r.found.title}</strong><span>${r.found.detail}</span></div>`;
+    return `<div class="rl-row">
+        <div class="rl-cell">${was}${drawn}</div>
+        <p class="rl-note rl-mark" ${delay}><b>Redline ${i + 1}</b>${c.note}</p>
+      </div>`;
+  });
+  return `
+      <div class="rl">
+        <div class="rl-toggle" role="group" aria-label="Drawing version">
+          <button type="button" data-view="found" aria-pressed="false">As found</button>
+          <button type="button" data-view="deployed" aria-pressed="true">As deployed</button>
+        </div>
+        <div class="rl-row">${node(r.start)}</div>
+        ${link}${changes.join(link)}${link}
+        <div class="rl-row">${node(r.end)}</div>
+        <div class="rl-results">
+          ${r.results.map(m => `<div><strong>${m.value}</strong><span>${m.label}</span></div>`).join("")}
+        </div>
+      </div>`;
+}
+
+// Each case study is a drawing sheet: input, method, decision, result.
 function renderWork(projects) {
   const el = document.getElementById("work-list");
   if (!el) return;
-  el.innerHTML = projects.map(p => `
-    <article class="case">
-      <div class="case-top">
-        <h3>${p.title}</h3>
-        <span class="case-industry">${p.industry}</span>
-      </div>
-      <div class="case-grid">
-        <div><h4>Situation</h4><p>${p.situation}</p></div>
-        <div><h4>Approach</h4><p>${p.approach}</p></div>
-        <div><h4>Outcome</h4><p>${p.outcome}</p></div>
-      </div>
-      <div class="case-metrics">
-        ${p.metrics.map(m => `<div class="metric"><strong>${m.value}</strong><span>${m.label}</span></div>`).join("")}
-      </div>
-    </article>
-  `).join("");
+  el.innerHTML = projects.map((p, i) => `
+    <article class="sheet">
+      <div class="sheet-head"><h3>${p.title}</h3><span class="sheet-no">Sheet ${i + 1} of ${projects.length} · ${p.industry}</span></div>
+      ${p.redlines ? redlineHTML(p.redlines) : `<ol class="flow">
+        ${p.flow ? `<li><b>Input</b>${p.flow.input}</li>
+        <li><b>Method</b>${p.flow.method}</li>
+        <li><b>Decision</b>${p.flow.decision}</li>` : ""}
+        <li class="result"><b>Result</b><strong>${p.headline.value}</strong>${p.headline.label}</li>
+      </ol>`}
+      <p class="sheet-note">${p.outcome}</p>
+      <details class="more">
+        <summary>Full specification</summary>
+        <dl class="spec"><dt>Situation</dt><dd>${p.situation}</dd><dt>Approach</dt><dd>${p.approach}</dd></dl>
+        <div class="case-metrics">
+          ${p.metrics.map(m => `<div class="metric"><strong>${m.value}</strong><span>${m.label}</span></div>`).join("")}
+        </div>
+      </details>
+    </article>`).join("");
 }
 
 function renderRecord(roles) {
@@ -50,21 +82,26 @@ function renderRecord(roles) {
   el.innerHTML = roles.map(r => `
     <div class="trole">
       <span class="when">${r.when}</span>
-      <h3>${r.role}</h3>
-      <div class="translate"><strong>Translation:</strong> ${r.translation}</div>
+      <div>
+        <h3>${r.title}<span class="org">${r.org}</span></h3>
+        <p class="translate">${r.translation}</p>
+      </div>
     </div>
   `).join("");
+}
+
+// The first quote is the lead; the rest sit smaller beneath it.
+function quoteHTML(q) {
+  const who = q.url ? `<a href="${q.url}">${q.name}</a>` : q.name;
+  return `<blockquote class="quote"><p>“${q.quote}”</p><footer><strong>${who}</strong>, ${q.role}</footer></blockquote>`;
 }
 
 function renderProof(quotes) {
   const el = document.getElementById("proof-list");
   if (!el) return;
-  el.innerHTML = quotes.map(q => `
-    <blockquote class="quote">
-      <p>"${q.quote}"</p>
-      <footer>${q.name}, ${q.role}</footer>
-    </blockquote>
-  `).join("");
+  const [lead, ...rest] = quotes;
+  el.innerHTML = `<div class="quote-lead">${quoteHTML(lead)}</div>` +
+    (rest.length ? `<div class="quote-rest">${rest.map(quoteHTML).join("")}</div>` : "");
 }
 
 async function loadData() {

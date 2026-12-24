@@ -1,0 +1,80 @@
+/* Drafting animations. js/motion.js adds .motion to <html> only when the visitor
+   hasn't asked for reduced motion, so without it everything is simply visible. */
+
+/* 3. Marker sweep over "decisions" */
+.motion .promise mark{ position:relative; display:inline-block; color:var(--ink); }
+.motion .promise mark::after{
+  content:attr(data-text); content:attr(data-text) / "";
+  position:absolute; inset:.04em -.08em; padding:0 .08em; line-height:.98;
+  background:var(--accent); color:var(--on-accent); white-space:nowrap;
+  clip-path:inset(0 100% 0 0); transition:clip-path 600ms var(--ease-out) 500ms;
+}
+.motion .hero.is-drawn .promise mark::after{ clip-path:inset(0 0 0 0); }
+
+/* 5. Title block traces its outline, then fills in */
+.motion .proof-strip{ position:relative; border-color:transparent; }
+.motion .proof-strip > div{ border-color:transparent; transition:border-color 300ms linear 700ms; }
+.motion .proof-strip > div > *{ opacity:0; transition:opacity 300ms linear 700ms; }
+.motion .hero.is-drawn .proof-strip > div{ border-color:var(--rule); }
+.motion .hero.is-drawn .proof-strip > div:last-child{ border-color:transparent; }
+.motion .hero.is-drawn .proof-strip > div > *{ opacity:1; }
+.outline{ position:absolute; inset:-1px; width:calc(100% + 2px); height:calc(100% + 2px); pointer-events:none; overflow:visible; }
+.outline rect{ fill:none; stroke:var(--ink); stroke-width:1.5; stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset 900ms var(--ease-out) 150ms; }
+.hero.is-drawn .outline rect{ stroke-dashoffset:0; }
+
+/* 10. Dimension lines around the portrait */
+.hero-figure{ position:relative; }
+.dim{ display:none; position:absolute; pointer-events:none; border:0 solid var(--rule); }
+.dim-x{ left:-1px; right:-1px; top:-18px; height:11px; border-width:0 1px; transform-origin:left; }
+.dim-y{ top:-1px; bottom:-1px; left:-18px; width:11px; border-width:1px 0; transform-origin:top; }
+.dim::after{ content:""; position:absolute; background:var(--rule); }
+.dim-x::after{ left:0; right:0; top:5px; height:1px; }
+.dim-y::after{ top:0; bottom:0; left:5px; width:1px; }
+@media (min-width:860px){ .motion .dim{ display:block; } }
+.motion .dim-x{ transform:scaleX(0); transition:transform 700ms var(--ease-out) 300ms; }
+.motion .dim-y{ transform:scaleY(0); transition:transform 700ms var(--ease-out) 500ms; }
+.motion .hero.is-drawn .dim{ transform:none; }
+
+/* 6. Section rules extend */
+.motion .section-head h2::after{ transform:scaleX(0); transform-origin:left; transition:transform 800ms var(--ease-out) 150ms; }
+.motion .section-head.is-drawn h2::after{ transform:none; }
+
+/* 1. Diagrams draw themselves: box, arrow, box, arrow, box, arrow, result */
+.motion .flow li{ opacity:0; transition:opacity 240ms var(--ease-out), clip-path 360ms var(--ease-out); }
+.motion .flow li:nth-child(2){ transition-delay:300ms; }
+.motion .flow li:nth-child(3){ transition-delay:600ms; }
+.motion .flow li.result{ clip-path:inset(0 100% 0 0); transition-delay:900ms; }
+.motion .flow li:not(:last-child)::after{ scale:1 0; transform-origin:top; transition:scale 180ms linear 150ms; }
+.motion .flow li:nth-child(2)::after{ transition-delay:450ms; }
+.motion .flow li:nth-child(3)::after{ transition-delay:750ms; }
+.motion .flow.is-drawn li{ opacity:1; }
+.motion .flow.is-drawn li.result{ clip-path:inset(0 0 0 0); }
+.motion .flow.is-drawn li:not(:last-child)::after{ scale:1; }
+@media (min-width:860px){
+  .motion .flow li:not(:last-child)::after{ scale:0 1; transform-origin:left; }
+  .motion .flow.is-drawn li:not(:last-child)::after{ scale:1; }
+}
+
+/* 4. A signal travels the arrows on hover */
+.flow{ position:relative; isolation:isolate; }
+.motion .flow li:not(.result){ z-index:2; background:var(--paper); }
+@media (hover:hover) and (pointer:fine) and (min-width:860px){
+  .motion .flow::before{ content:""; position:absolute; z-index:1; top:50%; left:0; width:10px; height:10px; margin:-5px 0 0 -5px; border-radius:50%; background:var(--accent); opacity:0; pointer-events:none; }
+  .motion .flow.is-drawn:hover::before{ animation:signal 1.3s linear; }
+}
+@keyframes signal{ 0%{ left:0; opacity:0; } 8%,92%{ opacity:1; } 100%{ left:78%; opacity:0; } }
+
+/* 7. Revision history line */
+.motion .timeline{ position:relative; padding-left:32px; }
+.motion .timeline::before{ content:""; position:absolute; left:5px; top:0; bottom:0; width:2px; background:var(--accent); transform:scaleY(var(--progress, 0)); transform-origin:top; }
+.motion .trole{ position:relative; }
+.motion .trole::before{ content:""; position:absolute; left:-32px; top:var(--s4); width:12px; height:12px; border:2px solid var(--rule); border-radius:50%; background:var(--paper); transition:background-color 200ms, border-color 200ms, scale 200ms var(--ease-out); }
+.motion .trole.is-passed::before{ background:var(--accent); border-color:var(--accent); scale:1.2; }
+
+/* 11. "Copied" lands like a stamp */
+.motion .copy-btn.is-stamped{ animation:stamp 360ms var(--ease-out) both; border-width:2px; font-weight:700; }
+@keyframes stamp{ from{ transform:scale(1.5) rotate(-12deg); opacity:0; } to{ transform:scale(1) rotate(-4deg); opacity:1; } }
+
+@media print{
+  .motion .flow li, .motion .proof-strip > div > *{ opacity:1 !important; clip-path:none !important; }
+}

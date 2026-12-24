@@ -1,4 +1,4 @@
-﻿# Ashutosh Joge — Portfolio
+# Ashutosh Joge — Portfolio
 
 A responsive portfolio built with plain HTML, CSS and JavaScript. Eight section files are assembled into the page, then the case studies, timeline and testimonials are rendered from JSON. No package installation or build step is required.
 
@@ -38,13 +38,13 @@ Use the local server instead of double-clicking `index.html`: browsers restrict 
 | `public/js/data.js` | Independent JSON loading and text-safe rendering |
 | `server.cjs` | Dependency-free local preview server |
 
-Change `public/css/tokens.css` to update the colors, fonts or page width. To add a section, add its HTML file, mount point in `public/index.html`, and entry in `public/js/main.js`; link its stylesheet from `public/index.html` if needed.
+Change `public/css/tokens.css` to update the colors, type scale, spacing, motion or page width. The visual system is a "Blueprint" drafting-sheet direction: each case study is drawn as input → method → decision → result, using the `flow` labels in `public/data/projects.json`. To add a section, add its HTML file, mount point in `public/index.html`, and entry in `public/js/main.js`; link its stylesheet from `public/index.html` if needed.
 
 ## Profile photo and résumé
 
 The portfolio uses the supplied assets:
 
-- `public/assets/picofme (3).png` — the yellow-background profile photo in `public/sections/pivot.html`, displayed without cropping. The alternate `picofme (2).png` remains available in assets.
+- `public/assets/picofme (3).png` — the portrait shown in the hero (`public/sections/hero.html`), displayed as a circle. A plain rectangular portrait in natural light would suit the new design better; replace this file when you have one. `picofme (2).png` remains available in assets.
 - `public/assets/Ashutosh_Joge.pdf` — linked by the Download résumé (PDF) button in `public/sections/hero.html`.
 
 Replace these files to update the assets, or change the corresponding HTML paths if you use different filenames. The AJ monogram remains the favicon.

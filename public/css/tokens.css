@@ -1,31 +1,42 @@
 /* ============================================
-   DESIGN TOKENS
+   DESIGN TOKENS — "Blueprint"
    Change these and the whole site restyles.
-   Nothing else should hardcode a color or font.
    ============================================ */
 :root{
-  --ink:         #18212B;
-  --ink-soft:    #53616D;
-  --paper:       #E9F0F7;
-  --paper-raise: rgba(255,255,255,.48);
-  --paper-deep:  #CBD8E5;
-  --rust:        #C76643;
-  --rust-soft:   #E6956D;
-  --steel:       #5D7081;
-  --line:        rgba(56,78,98,0.18);
-  --line-light:  rgba(255,255,255,0.32);
-  --glass:       rgba(255,255,255,.42);
-  --glass-strong:rgba(255,255,255,.62);
-  --glass-dark:  rgba(18,33,48,.72);
-  --glass-border:rgba(255,255,255,.68);
-  --shadow-sm:   0 12px 34px rgba(57,83,108,0.13);
-  --shadow-lg:   0 26px 80px rgba(57,83,108,0.2);
-  --ease:        cubic-bezier(.22,1,.36,1);
+  /* color: a drafting sheet. Prussian blue paper, white linework, marker yellow */
+  --paper:       #0E3A5F;
+  --surface:     #0A2D4B;   /* nav and footer */
+  --ink:         #E8F1F8;   /* drafting white */
+  --ink-soft:    #B4CBDD;   /* body copy */
+  --muted:       #A3BDD2;   /* captions, dates */
+  --rule:        #5C86A8;   /* linework */
+  --accent:      #FFD23F;   /* results and actions */
+  --accent-ink:  #FFE080;   /* hover */
+  --on-accent:   #0A2D4B;   /* text on yellow */
 
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-body:    'Manrope', -apple-system, sans-serif;
-  --font-mono:    'Space Mono', monospace;
+  /* type */
+  --font:        'IBM Plex Sans Condensed', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono:        'IBM Plex Mono', ui-monospace, monospace;
+  --t-xs:  14px;
+  --t-sm:  16px;
+  --t-md:  19px;
+  --t-lg:  22px;
+  --t-xl:  28px;
+  --t-2xl: 36px;
+  --t-3xl: 48px;
+  --t-4xl: 64px;
 
-  --max: 1080px;
-  --pad: clamp(20px, 5vw, 72px);
+  /* spacing (8pt) */
+  --s1: 8px;  --s2: 16px; --s3: 24px; --s4: 32px;
+  --s5: 48px; --s6: 64px; --s7: 96px; --s8: 128px;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur-fast: 160ms;
+  --dur:      240ms;
+  --dur-reveal: 400ms;
+
+  --max: 1120px;
+  --pad: clamp(20px, 5vw, 56px);
+  --radius: 0;
 }

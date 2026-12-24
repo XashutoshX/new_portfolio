@@ -1,17 +1,26 @@
 [
   {
-    "when": "June 2021 — Present",
-    "role": "AI Decision Science Consultant · Accenture",
-    "translation": "Moved from building individual ML models to owning the decision layer for three business verticals — KPI dashboards, GenAI product strategy, and the business case behind an £8M transformation."
+    "when": "June 2025 – Present",
+    "title": "AI Decision Science Consultant",
+    "org": "Accenture",
+    "translation": "Moved from building individual ML models to owning the decision layer for three business verticals: KPI dashboards, GenAI product strategy, and the business case behind an £8M transformation."
   },
   {
-    "when": "Jan 2021 — May 2021",
-    "role": "Software Developer · Stride.ai",
-    "translation": "Built automated data scrapers that cut implementation time by 90% — the first sign that process design mattered to me as much as code."
+    "when": "June 2021 – May 2025",
+    "title": "AI Decision Science Analyst",
+    "org": "Accenture",
+    "translation": "Creating wireframes and POCs for various client use cases. Working with raw data to bring actionable insights."
   },
   {
-    "when": "2016 — 2020",
-    "role": "B.Tech · IIIT Nagpur",
-    "translation": "Coordinated Training & Placement for the student body for two years — the first time I owned a process end-to-end rather than a task."
+    "when": "Jan 2021 – May 2021",
+    "title": "Software Developer",
+    "org": "Stride.ai",
+    "translation": "Built automated data scrapers that cut implementation time by 90%, the first sign that process design mattered to me as much as code."
+  },
+  {
+    "when": "2016 – 2020",
+    "title": "B.Tech",
+    "org": "IIIT Nagpur",
+    "translation": "Coordinated Training & Placement for the student body for two years, the first time I owned a process end-to-end rather than a task."
   }
 ]
